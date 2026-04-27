@@ -1,0 +1,42 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden; /* 防止手機上出現橡皮筋捲動效果 */
+  background-color: #222; /* 深色背景，突顯畫面 */
+  font-family: sans-serif;
+  touch-action: none; /* 禁用觸控預設行為 */
+}
+
+/* 狀態顯示浮窗 */
+#status { 
+  position: absolute; 
+  top: 10px; 
+  left: 50%;
+  transform: translateX(-50%); /* 水平置中 status */
+  background: rgba(255, 255, 255, 0.8); 
+  padding: 8px 15px; 
+  z-index: 100;
+  font-size: 14px;
+  border-radius: 20px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  white-space: nowrap; /* 防止文字折行 */
+}
+
+/* 畫布容器，負責置中 */
+#canvas-container {
+  display: flex;
+  justify-content: center; /* 水平置中 */
+  align-items: center;    /* 垂直置中 */
+  height: 100vh;          /* 佔滿整個視窗高度 */
+  width: 100vw;           /* 佔滿整個視窗寬度 */
+}
+
+/* 畫布本身的樣式 */
+canvas {
+  display: block;
+  border: 4px solid #fff; /* 白色邊框 */
+  box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+  max-width: 100%;  /* 確保在超小螢幕上不會溢出 */
+  max-height: 100%; /* 確保在矮螢幕上不會溢出 */
+}
